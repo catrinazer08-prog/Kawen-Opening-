@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kawen Art Studio — Soft Opening</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cairo:wght@400;500;600&display=swap');
+
+  :root {
+    --orange: #F97316;
+    --orange-light: #FFF4ED;
+    --orange-mid: #FDDCBF;
+    --orange-dark: #C2530A;
+    --text-primary: #1A1714;
+    --text-secondary: #6B6860;
+    --border: #E8E5DF;
+    --border-strong: #CBC8C2;
+    --surface: #FAFAF8;
+    --white: #FFFFFF;
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --red: #E24B4A;
+    --red-light: #FDEAEA;
+    --amber: #B45309;
+    --amber-light: #FAEEDA;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', 'Cairo', sans-serif;
+    background: #FFF8F3;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+    color: var(--text-primary);
+  }
+
+  body.ar { font-family: 'Cairo', sans-serif; direction: rtl; }
+  body.ar .card { direction: rtl; }
+  body.ar .loc-link { direction: ltr; display: inline-block; }
+
+  .lang-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+  .lang-btn {
+    padding: 6px 20px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Inter', 'Cairo', sans-serif;
+    color: var(--text-secondary);
+    transition: all 0.15s;
+  }
+  .lang-btn.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: white;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 2rem;
+    box-shadow: 0 2px 16px rgba(249,115,22,0.07), 0 1px 4px rgba(0,0,0,0.04);
+  }
+
+  .header { text-align: center; margin-bottom: 2rem; }
+  .studio-badge {
+    display: inline-block;
+    background: var(--orange-light);
+    color: var(--orange-dark);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .header h1 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .header p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; max-width: 420px; margin: 0 auto; }
+
+  .location-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--orange-light);
+    border: 0.5px solid var(--orange-mid);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    margin-bottom: 1.25rem;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .location-box:hover { background: #FFE8D4; }
+  .location-icon {
+    width: 32px; height: 32px;
+    background: var(--orange);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 15px;
+  }
+  .location-text { flex: 1; }
+  .location-text .loc-title { font-size: 12px; font-weight: 600; color: var(--orange-dark); margin-bottom: 2px; }
+  .location-text .loc-addr { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+  .location-text .loc-link { font-size: 11px; color: var(--orange); font-weight: 500; margin-top: 4px; display: block; }
+
+  .note-box {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    margin-bottom: 1rem;
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .note-box .note-title { font-size: 12px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; }
+  .note-box b { color: var(--text-primary); font-weight: 500; }
+
+  .photo-note {
+    background: var(--amber-light);
+    border: 0.5px solid #F0D9A8;
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    margin-bottom: 1.5rem;
+    font-size: 12px;
+    color: var(--amber);
+    line-height: 1.7;
+  }
+  .photo-note .note-title { color: #7C4A00; font-weight: 600; margin-bottom: 6px; }
+
+  .divider { border: none; border-top: 0.5px solid var(--border); margin: 1.5rem 0; }
+
+  .section-label {
+    font-size: 11px; font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .field { margin-bottom: 1.1rem; }
+  .field label { display: block; font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 6px; }
+  .field input {
+    width: 100%; height: 40px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 0 13px;
+    font-size: 14px;
+    font-family: 'Inter', 'Cairo', sans-serif;
+    color: var(--text-primary);
+    background: var(--white);
+    transition: border-color 0.15s;
+  }
+  .field input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(249,115,22,0.1); }
+  .field input::placeholder { color: #B0ADA7; }
+
+  .date-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+  .date-card {
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 15px 14px;
+    cursor: pointer;
+    background: var(--white);
+    transition: all 0.15s;
+    text-align: center;
+    user-select: none;
+  }
+  .date-card:hover { border-color: var(--orange); background: var(--orange-light); }
+  .date-card.selected { border: 2px solid var(--orange); background: var(--orange-light); }
+  .date-card .dc-day { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+  .date-card.selected .dc-day { color: var(--orange-dark); }
+  .date-card .dc-date { font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-top: 2px; }
+  .date-card.selected .dc-date { color: var(--orange); }
+  .date-card .dc-time {
+    font-size: 11px; color: var(--text-secondary);
+    margin-top: 6px; background: var(--surface);
+    border-radius: 6px; padding: 3px 8px; display: inline-block;
+  }
+  .date-card.selected .dc-time { background: var(--orange-mid); color: var(--orange-dark); }
+
+  .ws-list { display: flex; flex-direction: column; gap: 8px; }
+  .ws-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    cursor: pointer;
+    background: var(--white);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .ws-card:hover:not(.ws-full) { border-color: var(--orange); background: var(--orange-light); }
+  .ws-card.ws-selected { border: 2px solid var(--orange); background: var(--orange-light); }
+  .ws-card.ws-full { opacity: 0.45; cursor: not-allowed; background: var(--surface); }
+  .ws-emoji { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .ws-body { flex: 1; min-width: 0; }
+  .ws-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+  .ws-card.ws-selected .ws-name { color: var(--orange-dark); }
+  .ws-desc { font-size: 12px; color: var(--text-secondary); margin-top: 3px; line-height: 1.5; }
+  .spots-row { display: flex; align-items: center; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-open { background: var(--green); }
+  .dot-gone { background: #D9D6CE; }
+  .spots-label { font-size: 11px; font-weight: 500; margin-left: 2px; }
+  .spots-ok { color: var(--green); }
+  .spots-urgent { color: var(--amber); }
+  .spots-full-txt { color: var(--red); }
+  .full-pill { background: #F1EFE8; color: #7A7870; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 10px; margin-left: auto; }
+  .partner-note-tag { font-size: 11px; color: var(--orange-dark); background: var(--orange-light); border-radius: 6px; padding: 3px 8px; margin-top: 5px; display: inline-block; }
+
+  .partner-section {
+    background: #F0F7FF;
+    border: 1px solid #C5DDF8;
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-top: 1rem;
+  }
+  .partner-section .ps-title { font-size: 12px; font-weight: 600; color: #1A5FA8; margin-bottom: 10px; }
+  .partner-section .field { margin-bottom: 0.85rem; }
+  .partner-section .field:last-of-type { margin-bottom: 0; }
+  .partner-section .field label { font-size: 12px; color: #1A5FA8; }
+  .partner-section .field input { height: 36px; font-size: 13px; border-color: #B5D4F4; }
+  .partner-section .field input:focus { border-color: #185FA5; box-shadow: 0 0 0 3px rgba(24,95,165,0.1); }
+  .partner-section .ps-note { font-size: 11px; color: #185FA5; margin-top: 8px; line-height: 1.5; }
+
+  .time-note {
+    background: var(--red-light);
+    border: 0.5px solid #F5C6C6;
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #A52A2A;
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+
+  .error-msg { font-size: 12px; color: var(--red); margin-top: 10px; display: none; }
+
+  .submit-btn {
+    width: 100%; height: 44px;
+    background: var(--orange); color: white;
+    border: none; border-radius: var(--radius);
+    font-size: 15px; font-weight: 600;
+    font-family: 'Inter', 'Cairo', sans-serif;
+    cursor: pointer; margin-top: 1.5rem;
+    transition: background 0.15s;
+  }
+  .submit-btn:hover { background: var(--orange-dark); }
+  .submit-btn:disabled { background: #D9D6CE; cursor: not-allowed; }
+
+  .success-screen { text-align: center; padding: 2rem 1rem; display: none; }
+  .success-icon {
+    width: 56px; height: 56px;
+    background: var(--green-light); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem; font-size: 24px;
+  }
+  .success-screen h2 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+  .success-screen p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+  .success-pill {
+    display: inline-block; margin-top: 16px;
+    background: var(--orange-light); color: var(--orange-dark);
+    font-size: 13px; font-weight: 600;
+    padding: 8px 20px; border-radius: 20px;
+  }
+
+  .sending-overlay {
+    text-align: center; padding: 1rem 0;
+    font-size: 13px; color: var(--text-secondary);
+    display: none;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (max-width: 480px) {
+    .card { padding: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE TOGGLE -->
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="setLang('en')">English</button>
+  <button class="lang-btn" onclick="setLang('ar')" style="font-family:'Cairo',sans-serif;">العربية</button>
+</div>
+
+<div class="card">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="studio-badge" id="t-badge">Kawen Art Studio — Soft Opening</div>
+    <h1 id="t-title">Reserve your free spot 🎨</h1>
+    <p id="t-subtitle">You're invited to experience Kawen Art Studio before we open our doors to the world. This is a private, free workshop session for a select group of people we love — and we're so glad you're one of them.</p>
+  </div>
+
+  <!-- LOCATION -->
+  <a class="location-box" href="https://maps.app.goo.gl/VvTz5T9S1mmF677F6" target="_blank">
+    <div class="location-icon">📍</div>
+    <div class="location-text">
+      <div class="loc-title" id="t-loc-title">Kawen Art Studio</div>
+      <div class="loc-addr" id="t-loc-addr">El Mogawra El Ola, El Hay El 13, Villa 68<br>Before Gate 3 — Compound El Yassmine</div>
+      <span class="loc-link" id="t-loc-link">Open in Google Maps →</span>
+    </div>
+  </a>
+
+  <!-- GUEST POLICY -->
+  <div class="note-box">
+    <div class="note-title" id="t-policy-title">⚠️ Guest Policy</div>
+    <span id="t-policy-body">Each guest may reserve <b>one spot for themselves only</b>. This invitation is personal and non-transferable.<br><br>
+    ⚠️ <b>No +1s are allowed</b> — unless your chosen workshop specifically requires it (see below). Spots are limited and <b>cannot be changed once confirmed</b>, so please choose carefully.<br><br>
+    ⚠️ <b>Note: Kids are not allowed at these workshop sessions.</b></span>
+  </div>
+
+  <!-- PHOTO NOTE -->
+  <div class="photo-note">
+    <div class="note-title" id="t-photo-title">📸 Photography & Social Media</div>
+    <span id="t-photo-body">This event will be photographed and filmed. By registering, you agree that photos and videos taken during the session — including of you and your work — may be shared on Kawen Art Studio's social media accounts. If you have any concerns, please reach out to us before registering.</span>
+  </div>
+
+  <div id="form-view">
+
+    <!-- NAME & PHONE -->
+    <div class="field">
+      <label for="fname" id="t-name-label">Full name</label>
+      <input type="text" id="fname" placeholder="Your full name">
+    </div>
+    <div class="field">
+      <label for="fphone" id="t-phone-label">Phone number</label>
+      <input type="tel" id="fphone" placeholder="+20 1XX XXX XXXX">
+    </div>
+
+    <hr class="divider">
+
+    <!-- DATE -->
+    <div class="section-label" id="t-day-label">Choose your day</div>
+    <div class="date-grid">
+      <div class="date-card" id="day1-card" onclick="selectDay(1)">
+        <div class="dc-day" id="t-d1-day">Friday</div>
+        <div class="dc-date" id="t-d1-date">July 3rd, 2025</div>
+        <div class="dc-time">4:00 – 7:00 PM</div>
+      </div>
+      <div class="date-card" id="day2-card" onclick="selectDay(2)">
+        <div class="dc-day" id="t-d2-day">Saturday</div>
+        <div class="dc-date" id="t-d2-date">July 4th, 2025</div>
+        <div class="dc-time">4:00 – 7:00 PM</div>
+      </div>
+    </div>
+
+    <!-- WORKSHOPS -->
+    <div id="ws-section" class="hidden">
+      <hr class="divider">
+      <div class="section-label" id="t-ws-label">Choose your workshop</div>
+      <div class="ws-list" id="ws-list"></div>
+
+      <!-- PARTNER FIELDS -->
+      <div id="partner-section" class="partner-section hidden">
+        <div class="ps-title" id="t-partner-title">👥 Partner details required</div>
+        <div class="field">
+          <label for="p1name" id="t-p1name-label">Your name</label>
+          <input type="text" id="p1name" placeholder="Artist 1 — your name">
+        </div>
+        <div class="field">
+          <label for="p1phone" id="t-p1phone-label">Your phone number</label>
+          <input type="tel" id="p1phone" placeholder="+20 1XX XXX XXXX">
+        </div>
+        <div class="field">
+          <label for="p2name" id="t-p2name-label">Partner's name</label>
+          <input type="text" id="p2name" placeholder="Artist 2 — partner's name">
+        </div>
+        <div class="field">
+          <label for="p2phone" id="t-p2phone-label">Partner's phone number</label>
+          <input type="tel" id="p2phone" placeholder="+20 1XX XXX XXXX">
+        </div>
+        <div class="ps-note" id="t-partner-note">Both of you must attend together — this workshop is for pairs only. One registration covers both spots.</div>
+      </div>
+
+      <!-- TIME REMINDER -->
+      <div class="time-note" id="t-time-note">
+        🕓 <b>We start at 4:00 PM sharp</b> — please make sure you arrive early. We won't be able to wait, so don't be late!
+      </div>
+    </div>
+
+    <div class="error-msg" id="err-msg">Please fill in all required fields and select a workshop.</div>
+    <div class="sending-overlay" id="sending-overlay">⏳ <span id="t-sending">Saving your booking...</span></div>
+    <button class="submit-btn" id="submit-btn" onclick="submitForm()">
+      <span id="t-submit-btn">Reserve my spot</span>
+    </button>
+
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="success-view">
+    <div class="success-icon">✅</div>
+    <h2 id="t-success-title">You're in!</h2>
+    <p id="t-success-body">Your spot has been reserved. We can't wait to welcome you to Kawen Art Studio.<br><br>
+    Please note: your spot is <b>personal and cannot be transferred or exchanged</b>. See you there!</p>
+    <div class="success-pill" id="success-detail"></div>
+  </div>
+
+</div>
+
+<script>
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzpHnKws6b5pyttWrrLnhUZZoJYow1LZoNeKGe-epuzla8QOOR2H2Df8ufffsixCBIS/exec';
+
+// ── TRANSLATIONS ──────────────────────────────────────────
+const T = {
+  en: {
+    badge: 'Kawen Art Studio — Soft Opening',
+    title: 'Reserve your free spot 🎨',
+    subtitle: "You're invited to experience Kawen Art Studio before we open our doors to the world. This is a private, free workshop session for a select group of people we love — and we're so glad you're one of them.",
+    'loc-title': 'Kawen Art Studio',
+    'loc-addr': 'El Mogawra El Ola, El Hay El 13, Villa 68<br>Before Gate 3 — Compound El Yassmine',
+    'loc-link': 'Open in Google Maps →',
+    'policy-title': '⚠️ Guest Policy',
+    'policy-body': 'Each guest may reserve <b>one spot for themselves only</b>. This invitation is personal and non-transferable.<br><br>⚠️ <b>No +1s are allowed</b> — unless your chosen workshop specifically requires it (see below). Spots are limited and <b>cannot be changed once confirmed</b>, so please choose carefully.<br><br>⚠️ <b>Note: Kids are not allowed at these workshop sessions.</b>',
+    'photo-title': '📸 Photography & Social Media',
+    'photo-body': 'This event will be photographed and filmed. By registering, you agree that photos and videos taken during the session — including of you and your work — may be shared on Kawen Art Studio\'s social media accounts. If you have any concerns, please reach out to us before registering.',
+    'name-label': 'Full name',
+    'phone-label': 'Phone number',
+    'day-label': 'Choose your day',
+    'd1-day': 'Friday', 'd1-date': 'July 3rd, 2025',
+    'd2-day': 'Saturday', 'd2-date': 'July 4th, 2025',
+    'ws-label': 'Choose your workshop',
+    'partner-title': '👥 Partner details required',
+    'p1name-label': 'Your name',
+    'p1phone-label': 'Your phone number',
+    'p2name-label': "Partner's name",
+    'p2phone-label': "Partner's phone number",
+    'partner-note': 'Both of you must attend together — this workshop is for pairs only. One registration covers both spots.',
+    'time-note': '🕓 <b>We start at 4:00 PM sharp</b> — please make sure you arrive early. We won\'t be able to wait, so don\'t be late!',
+    'submit-btn': 'Reserve my spot',
+    sending: 'Saving your booking...',
+    'success-title': "You're in!",
+    'success-body': "Your spot has been reserved. We can't wait to welcome you to Kawen Art Studio.<br><br>Please note: your spot is <b>personal and cannot be transferred or exchanged</b>. See you there!",
+    error: 'Please fill in all required fields and select a workshop.',
+    'error-partner': "Please fill in both partners' names and phone numbers.",
+    'spots-left': (n) => n + (n === 1 ? ' spot left' : ' spots left'),
+    'spots-full': 'Fully booked',
+  },
+  ar: {
+    badge: 'كاوين آرت ستوديو — الافتتاح',
+    title: 'احجز مكانك المجاني 🎨',
+    subtitle: 'أنت مدعو لتجربة كاوين آرت ستوديو قبل أن نفتح أبوابنا للعالم. هذه جلسة ورش عمل خاصة ومجانية لمجموعة مختارة من الناس نحبهم — وسعيدون جداً أنك واحد منهم.',
+    'loc-title': 'كاوين آرت ستوديو',
+    'loc-addr': 'المجاورة الأولى، الحي الثالث عشر، فيلا ٦٨<br>قبل بوابة ٣ — كمبوند الياسمين',
+    'loc-link': '← افتح في خرائط جوجل',
+    'policy-title': '⚠️ سياسة الضيوف',
+    'policy-body': 'كل ضيف يحجز <b>مكان واحد فقط لنفسه</b>. الدعوة شخصية وغير قابلة للتحويل.<br><br>⚠️ <b>لا يُسمح بإحضار +1</b> — إلا إذا كانت الورشة التي اخترتها تتطلب ذلك (انظر أدناه). الأماكن محدودة و<b>لا يمكن تغييرها بعد التأكيد</b>، لذا اختر بعناية.<br><br>⚠️ <b>تنبيه: الأطفال غير مسموح بهم في هذه الجلسات.</b>',
+    'photo-title': '📸 التصوير ووسائل التواصل الاجتماعي',
+    'photo-body': 'سيتم تصوير هذا الحدث وتصويره بالفيديو. بالتسجيل، توافق على أن الصور ومقاطع الفيديو — بما فيها صورتك وأعمالك — قد تُنشر على حسابات كاوين آرت ستوديو على وسائل التواصل الاجتماعي. إذا كان لديك أي مخاوف، يرجى التواصل معنا قبل التسجيل.',
+    'name-label': 'الاسم الكامل',
+    'phone-label': 'رقم الهاتف',
+    'day-label': 'اختر يومك',
+    'd1-day': 'الجمعة', 'd1-date': '٣ يوليو ٢٠٢٥',
+    'd2-day': 'السبت', 'd2-date': '٤ يوليو ٢٠٢٥',
+    'ws-label': 'اختر الورشة',
+    'partner-title': '👥 بيانات الشريك مطلوبة',
+    'p1name-label': 'اسمك',
+    'p1phone-label': 'رقم هاتفك',
+    'p2name-label': 'اسم الشريك',
+    'p2phone-label': 'رقم هاتف الشريك',
+    'partner-note': 'يجب أن تحضرا معاً — هذه الورشة للأزواج فقط. تسجيل واحد يشمل مكانين.',
+    'time-note': '🕓 <b>نبدأ في الساعة ٤ مساءً بالضبط</b> — تأكد من وصولك مبكراً. لن نستطيع الانتظار!',
+    'submit-btn': 'احجز مكانك',
+    sending: 'جارٍ حفظ حجزك...',
+    'success-title': 'تم الحجز!',
+    'success-body': 'تم تأكيد مكانك. لا يسعنا الانتظار لاستقبالك في كاوين آرت ستوديو.<br><br>تذكر: مكانك <b>شخصي ولا يمكن تحويله أو تبادله</b>. نراك قريباً!',
+    error: 'يرجى ملء جميع الحقول المطلوبة واختيار ورشة.',
+    'error-partner': 'يرجى ملء أسماء وأرقام هاتف كلا الشريكين.',
+    'spots-left': (n) => 'متبقي ' + n + (n === 1 ? ' مكان' : ' أماكن'),
+    'spots-full': 'محجوز بالكامل',
+  }
+};
+
+// ── WORKSHOPS ──────────────────────────────────────────────
+const workshops = {
+  1: [
+    {
+      id: 'canvas', emoji: '🎨', spots: 2, partner: true,
+      en: { name: 'Canvas Painting — Paint Your Partner', desc: "You and a partner each paint the other's portrait. Fun, memorable, and always a surprise.", partnerTag: '+1 required — must come as a pair' },
+      ar: { name: 'رسم على الكانفاس — ارسم شريكك', desc: 'أنت وشريكك ترسمان بورتريه بعضكما البعض. ممتعة لا تُنسى وفيها مفاجآت دايماً.', partnerTag: 'يلزم +١ — يجب الحضور كزوج' }
+    },
+    {
+      id: 'mosaic', emoji: '🟦', spots: 4, partner: false,
+      en: { name: 'Mosaic Coaster', desc: 'Design and tile your own mosaic coaster using colorful tiles — take it home.' },
+      ar: { name: 'كوستر موزايك', desc: 'صمم كوستر الموزايك الخاص بك باستخدام البلاط الملون — خذه معك للبيت.' }
+    },
+    {
+      id: 'miniature', emoji: '🔑', spots: 4, partner: false,
+      en: { name: 'Miniature Keychain & Magnet', desc: "Sculpt tiny clay miniatures and turn them into a keychain and a magnet — you'll make both!" },
+      ar: { name: 'مصغرات — كيتشين وماجنيت', desc: 'انحت مصغرات طينية صغيرة وحوّلها إلى كيتشين وماجنيت — ستصنع الاثنين!' }
+    },
+  ],
+  2: [
+    {
+      id: 'totebag', emoji: '👜', spots: 4, partner: false,
+      en: { name: 'Tote Bag Painting & Felt Keychain', desc: 'Paint and craft your own custom tote bag, then make a cute felt keychain to match. Two crafts in one session!' },
+      ar: { name: 'رسم التوت باج وكيتشين الفيلت', desc: 'ارسم وزخرف توت باجك المميز، ثم اصنع كيتشين فيلت لطيف ليكمله. حرفتان في جلسة واحدة!' }
+    },
+    {
+      id: 'pipe', emoji: '🌸', spots: 4, partner: false,
+      en: { name: 'Pipe Cleaner Flowers', desc: 'Twist and shape pipe cleaners into a beautiful bouquet that never wilts.' },
+      ar: { name: 'زهور من الباين كلينر', desc: 'لوّي وشكّل الباين كلينر لتصنع باقة زهور جميلة لا تذبل أبداً.' }
+    },
+    {
+      id: 'candle', emoji: '🕯️', spots: 4, partner: false,
+      en: { name: 'Candle Making', desc: 'Create your own themed candle in a glass cup — pick your scent and color.' },
+      ar: { name: 'صناعة الشموع', desc: 'اصنع شمعتك الخاصة برائحة ولون تختارهما أنت في كوب زجاجي أنيق.' }
+    },
+  ]
+};
+
+// ── STATE ──────────────────────────────────────────────────
+const booked = {};
+Object.values(workshops).flat().forEach(w => booked[w.id] = 0);
+let selectedDay = null;
+let selectedWS = null;
+let currentLang = 'en';
+
+// ── LANGUAGE ───────────────────────────────────────────────
+function setLang(lang) {
+  currentLang = lang;
+  document.body.className = lang === 'ar' ? 'ar' : '';
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn')[lang === 'en' ? 0 : 1].classList.add('active');
+
+  const t = T[lang];
+  const ids = ['badge','title','subtitle','loc-title','loc-addr','loc-link',
+    'policy-title','policy-body','photo-title','photo-body',
+    'name-label','phone-label','day-label','d1-day','d1-date','d2-day','d2-date',
+    'ws-label','partner-title','p1name-label','p1phone-label','p2name-label','p2phone-label',
+    'partner-note','time-note','submit-btn','sending','success-title','success-body'];
+
+  ids.forEach(id => {
+    const el = document.getElementById('t-' + id);
+    if (el && t[id] !== undefined) el.innerHTML = t[id];
+  });
+
+  document.getElementById('fname').placeholder = lang === 'ar' ? 'اسمك الكامل' : 'Your full name';
+  document.getElementById('fphone').placeholder = '+20 1XX XXX XXXX';
+
+  if (selectedDay) renderWorkshops();
+}
+
+// ── DAY SELECTION ──────────────────────────────────────────
+function selectDay(day) {
+  selectedDay = day;
+  selectedWS = null;
+  document.getElementById('day1-card').className = 'date-card' + (day === 1 ? ' selected' : '');
+  document.getElementById('day2-card').className = 'date-card' + (day === 2 ? ' selected' : '');
+  document.getElementById('ws-section').classList.remove('hidden');
+  document.getElementById('partner-section').classList.add('hidden');
+  renderWorkshops();
+}
+
+// ── WORKSHOPS ──────────────────────────────────────────────
+function spotsLeft(id) {
+  const ws = Object.values(workshops).flat().find(w => w.id === id);
+  return ws.spots - booked[id];
+}
+
+function renderWorkshops() {
+  const list = document.getElementById('ws-list');
+  const t = T[currentLang];
+  list.innerHTML = '';
+
+  workshops[selectedDay].forEach(w => {
+    const left = spotsLeft(w.id);
+    const isFull = left === 0;
+    const isSelected = selectedWS === w.id;
+    const info = w[currentLang];
+
+    let dotsHTML = '';
+    for (let i = 0; i < w.spots; i++) {
+      dotsHTML += `<span class="dot ${i < left ? 'dot-open' : 'dot-gone'}"></span>`;
+    }
+
+    let spotsClass = 'spots-label spots-ok';
+    let spotsLabel = t['spots-left'](left);
+    if (isFull) { spotsClass = 'spots-label spots-full-txt'; spotsLabel = t['spots-full']; }
+    else if (left === 1) spotsClass = 'spots-label spots-urgent';
+
+    const card = document.createElement('div');
+    card.className = 'ws-card' + (isFull ? ' ws-full' : '') + (isSelected ? ' ws-selected' : '');
+    if (!isFull) card.onclick = () => selectWS(w.id);
+
+    card.innerHTML = `
+      <div class="ws-emoji">${w.emoji}</div>
+      <div class="ws-body">
+        <div class="ws-name">${info.name}</div>
+        <div class="ws-desc">${info.desc}</div>
+        ${w.partner ? `<span class="partner-note-tag">👥 ${info.partnerTag}</span>` : ''}
+        <div class="spots-row">
+          ${dotsHTML}
+          <span class="${spotsClass}">${spotsLabel}</span>
+          ${isFull ? `<span class="full-pill">${t['spots-full']}</span>` : ''}
+        </div>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+function selectWS(id) {
+  if (spotsLeft(id) === 0) return;
+  selectedWS = id;
+  const ws = Object.values(workshops).flat().find(w => w.id === id);
+  const ps = document.getElementById('partner-section');
+  ws.partner ? ps.classList.remove('hidden') : ps.classList.add('hidden');
+  renderWorkshops();
+}
+
+// ── SUBMIT ─────────────────────────────────────────────────
+async function submitForm() {
+  const t = T[currentLang];
+  const name = document.getElementById('fname').value.trim();
+  const phone = document.getElementById('fphone').value.trim();
+  const err = document.getElementById('err-msg');
+
+  if (!name || !phone || !selectedWS || !selectedDay) {
+    err.style.display = 'block';
+    err.textContent = t.error;
+    return;
+  }
+
+  const ws = Object.values(workshops).flat().find(w => w.id === selectedWS);
+  let p1name = '', p1phone = '', p2name = '', p2phone = '';
+
+  if (ws.partner) {
+    p1name = document.getElementById('p1name').value.trim();
+    p1phone = document.getElementById('p1phone').value.trim();
+    p2name = document.getElementById('p2name').value.trim();
+    p2phone = document.getElementById('p2phone').value.trim();
+    if (!p1name || !p1phone || !p2name || !p2phone) {
+      err.style.display = 'block';
+      err.textContent = t['error-partner'];
+      return;
+    }
+  }
+
+  err.style.display = 'none';
+
+  const btn = document.getElementById('submit-btn');
+  const sending = document.getElementById('sending-overlay');
+  btn.disabled = true;
+  sending.style.display = 'block';
+
+  const dayLabel = selectedDay === 1
+    ? (currentLang === 'ar' ? 'الجمعة ٣ يوليو' : 'Friday, July 3rd')
+    : (currentLang === 'ar' ? 'السبت ٤ يوليو' : 'Saturday, July 4th');
+
+  const wsName = ws[currentLang].name;
+
+  const payload = {
+    name, phone,
+    day: dayLabel,
+    workshop: wsName,
+    p1name, p1phone, p2name, p2phone
+  };
+
+  try {
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch(e) {
+    // no-cors won't throw — data still goes through
+  }
+
+  booked[selectedWS]++;
+  document.getElementById('success-detail').textContent = dayLabel + ' · 4:00–7:00 PM · ' + wsName;
+  document.getElementById('form-view').style.display = 'none';
+  document.getElementById('success-view').style.display = 'block';
+}
+</script>
+</body>
+</html>
